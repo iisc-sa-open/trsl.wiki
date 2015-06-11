@@ -1,4 +1,6 @@
-* Code repository and version control - Learn about [Git](http://git-scm.com/book/en/v2/Getting-Started-About-Version-Control) and [Github](https://help.github.com/articles/set-up-git/)
+* Code repository and version control
+    * Learn about [Git](http://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). This is the version control tool
+    * and Learn to use [Github](https://help.github.com/articles/set-up-git/); which is this site. It runs *Git* behind the scenes.
 * Learn Python programming - [Learn Python the hard way](http://learnpythonthehardway.org/book/intro.html)
 * Setup Python 32bit and **NOT** 64 bit - Download and install [Python 2.7.x](https://www.python.org/downloads/release/python-2710/)
 * Setting up a development tool to write code and also manage version control
