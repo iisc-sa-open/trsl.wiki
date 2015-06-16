@@ -1,3 +1,11 @@
+## Objective
+* Create a python based implementation, which works correctly. Focus on optimization later.
+* Adhere to [PEP8 coding style](https://www.python.org/dev/peps/pep-0008/)
+* Code needs to be tested with [Hypothesis](https://github.com/DRMacIver/hypothesis), as part of the development process
+* Documentation to be captured on this Wiki
+* Use modules / libraries, as required from other open-source projects, instead of building yet-another-sub-optimal implementation. For example [Scipy](http://www.scipy.org/), [NLTK](http://nltk.org/)
+
+## Tools
 * Code repository and version control
     * Learn about [Git](http://git-scm.com/book/en/v2/Getting-Started-About-Version-Control). This is the version control tool
     * and Learn to use [Github](https://help.github.com/articles/set-up-git/); which is this site. It runs *Git* behind the scenes.
