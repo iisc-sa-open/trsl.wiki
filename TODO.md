@@ -1,0 +1,3 @@
+- [ ] Lambda calculation
+- [ ] Partial module implementation
+- [ ] Research on Set building heuristics 
