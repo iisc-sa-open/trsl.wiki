@@ -11,3 +11,8 @@
 * 2 levels of clustering [ accuracy  as you go down the level ]
   * level1 broad categories [verb, adverb, adjective?]
   * level2 tree spanning in words used in past or future tense
+
+###Libraries we might need to use
+* [Word2Vec](http://code.google.com/p/word2vec/)
+* [WordNet from NLTK](http://www.nltk.org/howto/wordnet.html)
+* [NetworkX](https://networkx.github.io/) 
