@@ -1,3 +1,18 @@
 - [ ] Lambda calculation
 - [ ] Partial module implementation
-- [ ] Research on Set building heuristics 
+- [ ] Research on Set building heuristics
+- [ ] Obtaining sufficient info on smoothing
+- [ ] Obtaining sufficient info on pylons
+- [ ] Implementation of algorithm
+- [ ] Obtaining Word2vec and wordnet rank for the vocabulary
+- [ ] Obtaining technologies that fit in our implementation
+- [X] Pseudocode for implementation
+- [X] Basic tokenizing
+- [X] Validation of our understanding of the Algorithm
+- [X] Basic conditional entropy calculation
+- [ ] Native DS with pyspark or numpy implementation
+- [ ] Heuristic for trimming the min spanning tree
+- [ ] Heuristic for reduction threshold
+- [ ] Smoothing
+- [ ] Pylons
+- [ ] Root node entropy calculation, first row predictor variables included or not
