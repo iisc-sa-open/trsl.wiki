@@ -1,3 +1,7 @@
+## Testing strategies
++ A language modelling challenge set of almost complete senences from [Microsoft](http://research.microsoft.com/apps/pubs/default.aspx?id=164170)
+
+## Running the currently existing test
 python2 tests/tests.py
 with argument 
 -v - Verbose logging
