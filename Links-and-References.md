@@ -9,6 +9,7 @@
 
 + [Time it](https://docs.python.org/2/library/timeit.html) Useful Python module to measure execution time of code 
 
++ [A very interesting application of Word2Vec](http://multithreaded.stitchfix.com/blog/2015/03/11/word-is-worth-a-thousand-vectors/)
 + [Hellinger Distance](https://en.wikipedia.org/wiki/Hellinger_distance) used to quantify similarity between probability distributions. Might come in handy.
 
 ## References
