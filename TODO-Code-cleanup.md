@@ -1,0 +1,3 @@
+- [ ] Include this header on all .py files - `# -*- coding: utf-8 -*-`. [Python source code encoding](https://www.python.org/dev/peps/pep-0263/)
+- [ ] Include a Copyright on top of all files - `# Copyright of the Indian Institute of Science's Speech and Audio group. View LICENSE file for details.`
+- [ ] logging - setup a logger for trsl, with defined parameters, and access it globally using the [get_logger mechanism](https://docs.python.org/2.7/library/logging.html#logging.getLogger)
