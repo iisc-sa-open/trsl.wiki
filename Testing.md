@@ -13,4 +13,6 @@ is specified in tests.py
 After training, the test takes (ngram window size - 1) number of words and gives the 
 probability distribution of the next word in a loop
 
-
+## External files used for generating sets
++ [Vocabulary file](https://drive.google.com/file/d/0B08EScGNCpQpSU1FSzBLekJOLUU/view?usp=sharing)
++ [Vector file](https://drive.google.com/file/d/0B08EScGNCpQpQ0RMV2hzNy1xa00/view?usp=sharing)
