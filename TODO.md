@@ -1,5 +1,5 @@
 - [ ] Research on Set building heuristics
-- [ ] Implementation of algorithm
+- [X] Basic implementation of algorithm
 - [X] Obtaining Word2vec vectors for the vocabulary
 - [X] Obtaining technologies that fit in our implementation
 - [X] Pseudocode for implementation
@@ -7,7 +7,7 @@
 - [X] Validation of our understanding of the Algorithm
 - [X] Basic conditional entropy calculation
 - [X] Native DS implementation
-- [ ] Heuristic for trimming the min spanning tree
+- [ ] Obtaining info regarding clustering techniques for vectors obtained from word2vec
 - [ ] Heuristic for reduction threshold
 - [ ] Smoothing
 - [ ] Pylons
