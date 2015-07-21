@@ -11,6 +11,7 @@
 * 2 levels of clustering [ accuracy  as you go down the level ]
   * level1 broad categories [verb, adverb, adjective?]
   * level2 tree spanning in words used in past or future tense
+* If punctuation is a part of the corpus, should the punctuation symbols be a part of the sets being considered?
 
 #### Imp Statistical Considerations
 * size of clusters [ largest ]
