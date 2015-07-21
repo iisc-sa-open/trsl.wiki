@@ -11,3 +11,8 @@
 * 2 levels of clustering [ accuracy  as you go down the level ]
   * level1 broad categories [verb, adverb, adjective?]
   * level2 tree spanning in words used in past or future tense
+
+#### Imp Statistical Considerations
+* size of clusters [ largest ]
+* reduction from root to current child
+* depth of tree
