@@ -21,7 +21,7 @@ Focus on the following areas:
 - [ ] logging - setup a logger for trsl, with defined parameters, and access it globally using the [get_logger mechanism](https://docs.python.org/2.7/library/logging.html#logging.getLogger)
 - [ ] generators - finding best_question
 - [ ] xrange - xrange in place of range
-- [ ] Counter - collections.Counter usage for freq count
+- [ ] Counter - collections. Counter usage for freq count
 
 
 
