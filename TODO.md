@@ -2,16 +2,16 @@
 Activities to be done as part of project closure - the phase from July to Aug 2015.
 Focus on the following areas:
 * Usability of the code
-** the code should function out of the box
-** provide examples, and ready made trees (pickled trees)
-** package this code for pypy distribution
+    * the code should function out of the box
+    * provide examples, and ready made trees (pickled trees)
+    * package this code for pypy distribution
 * Usefulness of the code
-** Returns a result with a degree of accuracy (or perplexity). 
+    * Returns a result with a degree of accuracy (or perplexity). 
 * Document the approach(es) taken to build the tree - capture the approach, and the resulting graphs which capture statistical facts about the algorithm. 
-** Approach 1 - word probability distribution, with Word2Vec. The tree mirrors the training corpus. The tree contains more than 100,000 nodes
-** Approach 2 - set probability distribution, with Word2Vec. The tree contains multiple of 10,000 nodes. Less than Approach 1 though.
-** Approach 3 - set probability distribution, with unsuPos.
-** Create unit test cases to capture the tree structuring decision points (the depth of the tree, the reduction across nodes, the sum of probabilities in a peer group, etc) 
+    * Approach 1 - word probability distribution, with Word2Vec. The tree mirrors the training corpus. The tree contains more than 100,000 nodes
+    * Approach 2 - set probability distribution, with Word2Vec. The tree contains multiple of 10,000 nodes. Less than Approach 1 though.
+    * Approach 3 - set probability distribution, with unsuPos.
+    * Create unit test cases to capture the tree structuring decision points (the depth of the tree, the reduction across nodes, the sum of probabilities in a peer group, etc) 
 * Document future work, and why it is needed. Also prioritize future work tasks.
 * Document the limitation, and advantages of the current work
 
