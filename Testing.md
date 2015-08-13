@@ -2,10 +2,11 @@
 + A language modelling challenge set of almost complete senences from [Microsoft](http://research.microsoft.com/apps/pubs/default.aspx?id=164170)
 
 ## Running the currently existing test
-python2 tests/trsl_tests.py
-with argument 
--v - Verbose logging
--s - No logging
+> python2 tests/trsl_tests.py
+
+Arguments :
+* -v - Verbose logging
+* -s - No logging
 
 The configuration is loaded from the config file
 
