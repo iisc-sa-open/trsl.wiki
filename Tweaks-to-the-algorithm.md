@@ -1,5 +1,3 @@
-## Tree Construction
-
 ### Stopping Criteria
 
 * Reduction from parent [ not utilized now ]
