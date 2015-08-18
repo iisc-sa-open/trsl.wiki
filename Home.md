@@ -33,4 +33,5 @@ This implementation is based on Python, and we intend to contribute the finished
   * Code
   * Wiki
   * Discussion on Gitter
+* [Libraries, links and references](https://github.com/iisc-sa-open/trsl/wiki/Libraries,-Links,-and-References)
 * Open up for questions / discussions
