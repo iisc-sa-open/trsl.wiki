@@ -14,6 +14,10 @@
     * Demo
       * Tree walk (word probability mirroring text when using word prob, whereas with set prob the mirroring is reduced)
 * Future work
+* Development Process, based on Github
+  * Code
+  * Wiki
+  * Discussion on Gitter
 * Open up for questions / discussions
 
 ***
