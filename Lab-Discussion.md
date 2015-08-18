@@ -1,5 +1,3 @@
-# LabSeminar
-
 Tree based statistical language model
 
 * Trigram
