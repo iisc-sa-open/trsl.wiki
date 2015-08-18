@@ -37,10 +37,11 @@ where V is the size of the vocabulary, and Pr { wj | li } is the probability tha
 1. Let c be the current node of the tree. Initially, c is the root which contains the entire training text.
 2. For each predictor variable Xi , ( i = 1, 2, ... m ) ,
 find the set Si which minimizes the average conditional
-entropy at node c ![Average conditional entropy](http://i.imgur.com/T64fH9Z.png)
+entropy at node c <br>
+![Average conditional entropy](http://i.imgur.com/T64fH9Z.png)<br>
 3. Determine which of the m questions derived in Step
 2 leads to the lowest entropy. Let this be question k , i.e.,
-![](http://i.imgur.com/qqZV0cM.png)
+<br>![](http://i.imgur.com/qqZV0cM.png)<br>
 4. The reduction at node c due to question k is <br>
 ![](http://i.imgur.com/0kJGsTg.png) <br>
 where <br>
