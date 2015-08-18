@@ -15,12 +15,19 @@ This implementation is based on Python, and we intend to contribute the finished
     * Demo
       * [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec) (relatedness)
       * Word2Vec (synonyms)
+* Tweak to the algorithm - Entropy on set distribution
 * Tree construction
     * The need to make the tree NOT mirror the text
     * Stopping criterion
     * Demo
       * Tree walk (word probability mirroring text when using word prob, whereas with set prob the mirroring is reduced)
 * Future work
+    	* Build Word2Vec training datasets and pre-computed models for Indian languages
+	* Pylons
+	* Smoothing word probabilities on leaf nodes
+	* Non-disjoint sets 
+		* Using Agglomerative clustering
+		* Using Unsupos
 * Development Process, based on Github
   * Code
   * Wiki
@@ -30,17 +37,6 @@ This implementation is based on Python, and we intend to contribute the finished
 ***
 	* Set construction algorithm.
 		* Combinatorial Explosion
-	* The paper uses hand made sets for their implementation[  requires a lot of man hours]
-		* Alternative: Word net [ restricted to english, curated list that doesn't include a lot of words ] [ Sets based on semantic relatedness  - words to replace a word while still keeping the meaning of the sentence ]
-	* Determination of sets in a language agnostic way
-		* Word2Vec [ sets based on semantic relatedness - cut & knife, words that occur in the same context]
-			* Skipgram
-			* Demo Analogy task [King - Queen]
-			* Demo odd one out using cosine similarity
-			* Minimum Spanning tree using (1 - cosine similarity) as distance measure
-				* Show images
-			* K-means using scikit-learn [number of random centroid inits = 20, Euclidean distance measure]
-				* Show a few sets
 	* The move from Entropy on words to Entropy on sets
 		* Change in the Equation 
 		* Word entropy captures probabilities only for words seen in training. Set entropy gives us flexibility to add new similar words into the sets after training.
@@ -50,10 +46,3 @@ This implementation is based on Python, and we intend to contribute the finished
 	* Stopping criterion [ number of samples to prevent overfitting ]
 	* Results
 		* Random tree walk
-* Future Work
-	* Build Word2Vec training datasets and pre-computed models for Indian languages
-	* Pylons
-	* Smoothing word probabilities on leaf nodes
-	* non-disjoint sets 
-		* Using Agglomerative clustering
-		* Using Unsupos
