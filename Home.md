@@ -8,25 +8,20 @@ This implementation is based on Python, and we intend to contribute the finished
 * [Introduction to the paper](https://github.com/iisc-sa-open/trsl/wiki/Introduction)
   * Why this algorithm? (Trigrams and their limitation, in text prediction)
   * The need for decision trees
-
 * [The primary steps in the algorithm](https://github.com/iisc-sa-open/trsl/wiki/The-Algorithm)
-
 * [Set Construction](https://github.com/iisc-sa-open/trsl/wiki/Set-Construction)
     * Why it is a problem, mechanism suggested in the paper
     * What we did, and why
     * Demo
       * [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec) (relatedness)
       * Word2Vec (synonyms)
-
 * [Tweaks to the algorithm](https://github.com/iisc-sa-open/trsl/wiki/Tweaks-to-the-algorithm)
     * The need to make the tree NOT mirror the text
     * Entropy on the set space
     * Stopping criterion
-
 * Results
    * Demo Tree walk
    * Graphs and observations
-
 * Future work
     	* Build Word2Vec training datasets and pre-computed models for Indian languages
 	* Pylons
@@ -34,10 +29,8 @@ This implementation is based on Python, and we intend to contribute the finished
 	* Non-disjoint sets 
 		* Using Agglomerative clustering
 		* Using Unsupos
-
 * Development Process, based on Github
   * Code
   * Wiki
   * Discussion on Gitter
-
 * Open up for questions / discussions
