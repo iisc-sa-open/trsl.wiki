@@ -1,3 +1,25 @@
+* Introduction to the paper or the ideas in the paper
+  * Why this paper/algo (Trigrams and their limitation, in text prediction)
+  * The need for decision trees
+  * The primary steps or equations in the paper (enumerate 6 steps, with some description)
+  * Set construction
+    * Why it is a problem, mechanism suggested in the paper
+    * What we did, and why
+    * Demo
+      * Word2Vec (relatedness)
+      * Word2Vec (synonyms)
+  * Tree construction
+    * The need to make the tree NOT mirror the text
+    * Stopping criterion
+    * Demo
+      * Tree walk (word probability mirroring text when using word prob, whereas with set prob the mirroring is reduced)
+* Future work
+* Open up for questions / discussions
+
+***
+
+
+
 Tree based statistical language model
 
 * Trigram
@@ -6,6 +28,9 @@ Tree based statistical language model
 		* Loss of useful information before wi-2,
 			* Google search prediction screenshot demonstrating this weakness 
 		* Functionally equivalent histories are fragmented into different equivalence classes
+
+***
+
 * Decision trees
 	* TV Show - What's My line? Guess a person's aoccupation by asking only yes/no questions like 'Do you interact with many people on a daily basis?'
 	* Questions of the form Xi belongs to Si are asked at each node and the data is fragmented on a yes/no basis which gives a binary tree
