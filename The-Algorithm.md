@@ -4,7 +4,8 @@ The Algorithm seeks to minimize the probabilistic average entropy across all the
 ![Average Entropy](http://i.imgur.com/aAzCXCc.png) <br>
 where Hi(Y) is the entropy of the distribution associated with leaf li and Pr{li} is the probability of visiting leaf li.
 
-The entropy at each of the leaf nodes can be computed as ![Leaf entropy](http://i.imgur.com/ClbCjrF.png)
+The entropy at each of the leaf nodes can be computed as <br>
+![Leaf entropy](http://i.imgur.com/ClbCjrF.png) <br>
 where V is the size of the vocabulary, and Pr { wj | li } is the probability that word wj will be the next word spoken given that the immediate word history leads to leaf li.
 
 #### Steps from the original paper
