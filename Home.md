@@ -28,7 +28,7 @@ This implementation is based on Python, and we intend to contribute the finished
    * Smoothing word probabilities on leaf nodes
    * Non-disjoint sets 
       * Using Agglomerative clustering on Word Vectors
-      * Using [Junsupos](http://wortschatz.uni-leipzig.de/~cbiemann/software/unsupos/)
+      * Using [UnsuPOS](http://wortschatz.uni-leipzig.de/~cbiemann/software/unsupos/)
 * Development Process, based on Github
   * Code
   * Wiki
