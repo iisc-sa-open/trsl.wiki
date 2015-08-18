@@ -24,7 +24,7 @@ A Decision tree where the answers are always binary is shown here. <br>
 
 
 ### The Original Algorithm
-The central idea is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution for the next word. More formally, questions of the form Xi ∈ Si? Where Xi (i = 1,2,3,4...,m) called the predictor variables indicate the word being questioned (Xm is the previous word.), m is the size of the memory with which we decide to build our model and Si denotes a set of words.
+The central idea is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution for the next word. More formally, questions of the form Xi ∈ Si? Where Xi (i = 1,2,3,4...,m) called the predictor variables indicate the word being questioned (Xm is the previous word.), m is the size of the memory with which we decide to build our model and Si denotes a set of words. The paper reasons that this model will be atleast as good as the trigram model, because the trigram model can be also be represented in the form of a tree with questions like 'Is the previous word wi?' or 'Is the second to last word wj?' 
 
 The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes *`li`* in the decision tree which can be computed as <br>
 ![Average Entropy](http://i.imgur.com/aAzCXCc.png) <br>
@@ -68,27 +68,6 @@ If this reduction is "significant" store question k, create two descendant nodes
 * Open up for questions / discussions
 
 ***
-
-
-
-Tree based statistical language model
-
-* Trigram
-	* Assumption: Pr {wi | w1, w2, w3 .... wi} ~= Pr {wi | wi -1, wi - 2}
-	* Weaknesses: 
-		* Loss of useful information before wi-2,
-			* Google search prediction screenshot demonstrating this weakness 
-		* Functionally equivalent histories are fragmented into different equivalence classes
-
-***
-
-* Decision trees
-	* TV Show - What's My line? Guess a person's aoccupation by asking only yes/no questions like 'Do you interact with many people on a daily basis?'
-	* Questions of the form Xi belongs to Si are asked at each node and the data is fragmented on a yes/no basis which gives a binary tree
-	* Atleast as good as Trigram, since a trigram model can be represented as a tree.
-	* Seeks to minimize the average entropy across the leaf nodes. [ Exquation 5 from paper   ] 
-	* Entropy at a leaf node. [Equation 6 from paper ]
-	* Tree growing algorithm.
 	* Set construction algorithm.
 		* Combinatorial Explosion
 	* The paper uses hand made sets for their implementation[  requires a lot of man hours]
