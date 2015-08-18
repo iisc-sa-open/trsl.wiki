@@ -9,13 +9,13 @@ This implementation is based on Python, and we intend to contribute the finished
   * Why this algorithm? (Trigrams and their limitation, in text prediction)
   * The need for decision trees
 * [The primary steps in the algorithm](https://github.com/iisc-sa-open/trsl/wiki/The-Algorithm)
-* Set construction
+* [Set Construction](https://github.com/iisc-sa-open/trsl/wiki/Set-Construction)
     * Why it is a problem, mechanism suggested in the paper
     * What we did, and why
     * Demo
       * [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec) (relatedness)
       * Word2Vec (synonyms)
-  * Tree construction
+* Tree construction
     * The need to make the tree NOT mirror the text
     * Stopping criterion
     * Demo
