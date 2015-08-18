@@ -23,12 +23,12 @@ This implementation is based on Python, and we intend to contribute the finished
    * Demo Tree walk
    * Graphs and observations
 * Future work
-    	* Build Word2Vec training datasets and pre-computed models for Indian languages
-	* Pylons
-	* Smoothing word probabilities on leaf nodes
-	* Non-disjoint sets 
-		* Using Agglomerative clustering
-		* Using Unsupos
+   * Build Word2Vec training datasets and pre-computed models for Indian languages
+   * Pylons
+   * Smoothing word probabilities on leaf nodes
+   * Non-disjoint sets 
+      * Using Agglomerative clustering on Word Vectors
+      * Using [Junsupos](http://wortschatz.uni-leipzig.de/~cbiemann/software/unsupos/)
 * Development Process, based on Github
   * Code
   * Wiki
