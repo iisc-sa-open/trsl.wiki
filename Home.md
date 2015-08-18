@@ -29,9 +29,9 @@ This implementation is based on Python, and we intend to contribute the finished
    * Non-disjoint sets 
       * Using Agglomerative clustering on Word Vectors
       * Using [UnsuPOS](http://wortschatz.uni-leipzig.de/~cbiemann/software/unsupos/)
-* Development Process, based on Github
+* [Development Process based on github](https://github.com/iisc-sa-open/trsl/wiki/Libraries,-Links,-and-References)
   * Code
   * Wiki
-  * Discussion on Gitter
+  * Discussions on [Gitter](https://gitter.im/iisc-sa-open)
 * [Libraries, links and references](https://github.com/iisc-sa-open/trsl/wiki/Libraries,-Links,-and-References)
 * Open up for questions / discussions
