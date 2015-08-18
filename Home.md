@@ -19,15 +19,16 @@ training text.
 ### Decision Tree
 For the reasons stated in the previous section, the original paper suggests a language model that is based on decision trees. Decision trees are a way of minimizing the entropy (a measure of the uncertainty in deciding on an event ) through asking a series of questions on some data that is available. An intuitive explanation about entropy can be found [here.](http://danielwilkerson.com/)
 
-A Decision tree where the answers are always binary is shown here. 
+A Decision tree where the answers are always binary is shown here. <br>
 ![Binary decision tree](http://i.imgur.com/7PXPpMQ.png)
 
 
 ### The Original Algorithm
 The central idea is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution for the next word. More formally, questions of the form Xi ∈ Si? Where Xi (i = 1,2,3,4...,m) called the predictor variables indicate the word being questioned (Xm is the previous word.), m is the size of the memory with which we decide to build our model and Si denotes a set of words.
 
-The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes *`li`* in the decision tree which can be computed as ![Average Entropy](http://i.imgur.com/aAzCXCc.png) where Hi(Y) is the entropy of the distribution associated with leaf li and Pr{li} is the probability of visiting
-leaf li.
+The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes *`li`* in the decision tree which can be computed as <br>
+![Average Entropy](http://i.imgur.com/aAzCXCc.png) <br>
+where Hi(Y) is the entropy of the distribution associated with leaf li and Pr{li} is the probability of visiting leaf li.
 
 The entropy at each of the leaf nodes can be computed as ![Leaf entropy](http://i.imgur.com/ClbCjrF.png)
 where V is the size of the vocabulary, and Pr { wj | li } is the probability that word wj will be the next word spoken given that the immediate word history leads to leaf li.
