@@ -19,7 +19,7 @@ This implementation is based on Python, and we intend to contribute the finished
     * The need to make the tree NOT mirror the text
     * Entropy on the set space
     * Stopping criterion
-* Results
+* [Results](https://github.com/iisc-sa-open/trsl/wiki/Results/)
    * Demo Tree walk
    * Graphs and observations
 * Future work
