@@ -32,3 +32,11 @@
   * 100 clusters, 70 reduction, 8851 vocabulary
 
     ![setspace-8851w-100c-70red](http://i.imgur.com/GCuNKMk.png)
+
+* Random Tree Walk
+  
+  Corpus utilized is a collection of all the inaugural speeches given by the US President since the 1700's
+
+  ![Tree Walk1](http://i.imgur.com/BF1Ob24.png)
+
+  ![Tree Walk2](http://i.imgur.com/U9gXEMc.png)
