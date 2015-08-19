@@ -40,3 +40,9 @@
   ![Tree Walk1](http://i.imgur.com/BF1Ob24.png)
 
   ![Tree Walk2](http://i.imgur.com/U9gXEMc.png)
+
+* Prediction
+
+  Corpus utilized is a collection of all the inaugural speeches given by the US President since the 1700's
+
+  ![Predict](http://i.imgur.com/A1qXZpJ.png)
