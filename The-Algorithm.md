@@ -1,11 +1,13 @@
-The central idea is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution for the next word. More formally, questions of the form Xi ∈ Si? Where Xi (i = 1,2,3,4...,m) called the predictor variables indicate the word being questioned (Xm is the previous word.), m is the size of the memory with which we decide to build our model and Si denotes a set of words. The paper reasons that this model will be atleast as good as the trigram model, because the trigram model can be also be represented in the form of a tree with questions like 'Is the previous word wi?' or 'Is the second to last word wj?' 
+The central idea of the algorithm is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution for the next word. More formally, questions of the form Xi ∈ Si? Where Xi (i = 1,2,3,4...,m) called the predictor variables indicate the random discrete variable being questioned and m is the size of the memory with which we decide to build our model and Si denotes a set of words. The paper reasons that this model will be atleast as good as the trigram model, because the trigram model can be also be represented in the form of a tree with questions like 'Is the previous word wi?' or 'Is the second to last word wj?' 
 
 The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes *`li`* in the decision tree which can be computed as <br>
 ![Average Entropy](http://i.imgur.com/aAzCXCc.png) <br>
+[source](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278)<br>
 where Hi(Y) is the entropy of the distribution associated with leaf li and Pr{li} is the probability of visiting leaf li.
 
 The entropy at each of the leaf nodes can be computed as <br>
 ![Leaf entropy](http://i.imgur.com/ClbCjrF.png) <br>
+[source](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278)<br>
 where V is the size of the vocabulary, and Pr { wj | li } is the probability that word wj will be the next word spoken given that the immediate word history leads to leaf li.
 
 #### Steps from the original paper
