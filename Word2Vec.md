@@ -5,24 +5,20 @@
 ### Skip gram
 Skip gram is a neural network model, which takes one word and gives the context around this word.
 It works using back propagation, and as a side effect produces word vectors which we can cluster to obtain semantically similar groups of words.
-
-![Skip gram](http://www.gabormelli.com/RKB/images/a/a6/skip-gram_NNLM_architecture.150216.jpg) <br>
-[source](http://www.gabormelli.com/RKB/File:skip-gram_NNLM_architecture.150216.jpg)<br>
+![Skip gram](http://www.gabormelli.com/RKB/images/a/a6/skip-gram_NNLM_architecture.150216.jpg)
+> [Source: Gabor Melli's Research Knowledge Base](http://www.gabormelli.com/RKB/File:skip-gram_NNLM_architecture.150216.jpg)<br>
 
 ### Word Vector properties
-
 ![Word2Vec King & Queen Analogy](http://i.imgur.com/b58X17T.gif)<br>
-[source](http://multithreaded.stitchfix.com/blog/2015/03/11/word-is-worth-a-thousand-vectors/)
+> [Source: 'A Word is Worth a Thousand Vectors', by Chris Moody](http://multithreaded.stitchfix.com/blog/2015/03/11/word-is-worth-a-thousand-vectors/)
 
 ### Min Spanning tree of word vectors
-We took 800 most common words from [here](https://github.com/first20hours/google-10000-english) and constructed a complete graph using (1-cosine similarity) distance measure between each pair of word vectors. We computed a minimum spanning tree for this complete graph and then chose a threshold and removed all edges that had a distance measure more than this threshold. The connected components in the graph were now considered as a word groups.
+We took 800 most common words from [here](https://github.com/first20hours/google-10000-english) and constructed a complete graph using `1-cosine similarity` distance measure between each pair of word vectors. We computed a minimum spanning tree for this complete graph and then chose a threshold and removed all edges that had a distance measure more than this threshold. The connected components in the graph were now considered as a word groups.
 * Result
   * There were only few connected components formed, with only few nodes in them.
   * Obtaining the threshold was a problem.
   * Most of the nodes were clustered in 1 component, rest of the components were very small size.
-
-  Thus this approach to form word groups was abandoned.
-
+Thus this approach to form word groups was abandoned.
 The images below are a few interesting parts of the minimum spanning tree formed.
 
 ![Word2Vec [Semantic Relatedness]](http://i.imgur.com/adodtiR.png)
