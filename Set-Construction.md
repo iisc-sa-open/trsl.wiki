@@ -1,6 +1,6 @@
 The original paper suggests a simple approach to constructing sets to be used for asking questions. 
 
-1. Let S be empty.
+>1. Let S be empty.
 2. Insert into S the x ∈ X which leads to the greatest
 reduction in the average conditional entropy. If no x
 ∈ X leads to a reduction, make no insertion.
