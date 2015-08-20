@@ -11,10 +11,7 @@ This implementation is based on Python, and we intend to contribute the finished
 * [The primary steps in the algorithm](https://github.com/iisc-sa-open/trsl/wiki/The-Algorithm)
 * [Set Construction](https://github.com/iisc-sa-open/trsl/wiki/Set-Construction)
     * Why it is a problem, mechanism suggested in the paper
-    * What we did, and why
-    * Demo
-      * [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec) (relatedness)
-      * Word2Vec (synonyms)
+* [What we did to obtain word groups, and why](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec)
 * [Tweaks to the algorithm](https://github.com/iisc-sa-open/trsl/wiki/Tweaks-to-the-algorithm)
     * The need to make the tree NOT mirror the text
     * Entropy on the set space
