@@ -43,3 +43,30 @@ But constructing sets this way still seemed like a computationally hard task for
 We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words which can be used to retrieve Syn sets (Synonym sets) of words. But Wordnet ignores functional categories such as prepositions and also, we thought that this would make this process of getting groups of words language dependent, as Wordnet isn't available for many languages. 
 
 So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://code.google.com/p/word2vec/) which gives us word vectors with interesting properties which we experimented with. We finally arrived at a process to find disjoint(non overlapping) groups of semantically similar words from a given vocabulary. Our experiments and the process we decided to use can be found [here](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec).
+
+### Implementation
+1. Set Construction - Given the vocabulary V that is contained in the training text, we group V into t semantically similar, non-overlapping sets of words. Let us call this function as build_sets. 
+Therefore, build_sets(V) = {S1, S2, S3, ... St} -- (7)
+
+2. Let our memory (number of previous words we consider) be m. We eliminate all punctuation from the training text except the period, which we considered as a word. We also eliminate any sentences that have less than m+1 words. Let us call this processed training text as T. We obtain sample sequences of words by using a sliding window of length m+1 on T, stopping at sentence boundaries(period) and restarting at the start of the next sentence. Let us call the set of sample sequences that we obtain here as word_seqs.
+
+   Example:
+
+   m = 2
+
+   Training text: w1 w2 w3 w4. w5 w6 w7.
+
+   Sample Sequence 1 = w1 w2 w3
+
+   Sample Sequence 2 = w2 w3 w4
+
+   Sample Sequence 3 = w2 w4 .
+
+   Sample Sequence 4 = w5 w6 w7
+
+   Sample Sequence 5 = w6 w7 .
+
+   The i'th word from each of the sample sequences  where i = 1, 2 ,3 ... , m is represented by a variable Xi. These are the predictor variables mentioned in step 2 of the algorithm. Let the m+1 th word in the sample sequences be represented by another variable called the target variable T.
+ 
+  
+3. We move away from the original algorithm a little after this point. Using the sets from (7), we replace each word in word_seqs by the index of the set which contains the word. Let us call the output of this process as set_seqs.  
