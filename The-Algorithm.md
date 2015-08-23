@@ -80,10 +80,10 @@ Therefore, build_sets(V) = {S1, S2, S3, ... Sn} -- (7)
    ![Modified Average Conditional Entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%3F%22%29%3D%20%5Cnewline%20-%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5Cnewline%20-%20%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%289%29)
 
 6. Determine the leaf node lj at which the question asked leads to lowest average conditional entropy.
-    ![Modified argmin](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20l_%7Bk%7D%20%3D%20%5Cunderset%7Bj%7D%7Bargmin%7D%5C%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%3F%22%29)
+    ![Modified argmin](https://latex.codecogs.com/png.latex?%5Cdpi%7B150%7D%20%5Clarge%20l_%7Bsplit%7D%20%3D%20%5Cunderset%7Bj%7D%7Bargmin%7D%5C%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5C%20%7C%5C%20%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%5C%20%3D%5C%20k%5E%7Bl_%7Bj%7D%7D%3F%22%29)
 
-7. Partition set_seqs at lj into sample sequences where Xi = k and Xi != k
-   if both these partitions contain more than a particular number of sample sequences that we call min_samples, make two child nodes of lj, lj1 and lj2 and store the respective partitions of set_seqs in lj into them, store the question Xi ∈ Sk into lj, remove lj and add lj1 and lj2 into L, goto step 5 else stop tree growing.
+7. Partition set_seqs at lsplit into sample sequences where Xi = k and Xi != k
+   if both these partitions contain more than a particular number of sample sequences that we call min_samples, make two child nodes of lsplit, lsplit1 and lsplit2 and store the respective partitions of set_seqs in lj into them, store the question Xi ∈ Sk into lsplit, remove lsplit and add lsplit1 and lsplit2 into L, goto step 5 else stop tree growing.
 
 <!--6. The reduction at lj because of a question Xi = k ? is given as
 
