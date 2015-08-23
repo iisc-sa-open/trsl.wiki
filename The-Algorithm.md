@@ -16,11 +16,11 @@ entropy at node c <br>
 ![Average conditional entropy](http://i.imgur.com/T64fH9Z.png) -- (3)<br>
 3. Determine which of the m questions derived in Step
 2 leads to the lowest entropy. Let this be question k , i.e.,<br>
-![](http://i.imgur.com/qqZV0cM.png)<br>
+![](http://i.imgur.com/qqZV0cM.png) -- (4)<br>
 4. The reduction at node c due to question k is <br>
-![](http://i.imgur.com/0kJGsTg.png) <br>
+![](http://i.imgur.com/0kJGsTg.png) -- (5)<br>
 where <br>
-![](http://i.imgur.com/NDpEeXu.png)<br>
+![](http://i.imgur.com/NDpEeXu.png) -- (6)<br>
 If this reduction is "significant" store question k, create two descendant nodes, c1 and c2,  corresponding to the conditions Xi ∈ Si and Xi ∉ Si and repeat Steps 2-4 for each of the new nodes separately.
 
 The original paper suggests a simple greedy approach to constructing the sets to be used for asking questions in step 2 of the algorithm above (Si) 
@@ -45,8 +45,8 @@ We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words 
 So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://code.google.com/p/word2vec/) which gives us word vectors with interesting properties which we experimented with. We finally arrived at a process to find disjoint(non overlapping) groups of semantically similar words from a given vocabulary. Our experiments and the process we decided to use can be found [here](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec).
 
 ### Implementation
-1. Set Construction - Given the vocabulary `V` that we obtain from the training text (a particular number of most frequent words in the training text), we group `V` into `n` semantically similar, non-overlapping sets of words. Let us call this function as `build_sets`. 
-Therefore, `build_sets(V) = {S1, S2, S3, ... Sn} -- (7)`
+1. Set Construction - Given the vocabulary `V` that we obtain from the training text, we group `V` into `n` semantically similar, non-overlapping sets of words. Let us call this function as `build_sets`. 
+Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
 
 2. Let our memory (number of previous words we consider) be `m`. We eliminate all punctuation from the training text except the period, which we considered as a word. We also eliminate any sentences that have less than `m+1` words. Let us call this processed training text as `T`. We obtain sample sequences of words by using a sliding window of length `m+1` on `T`, stopping at sentence boundaries(period) and restarting at the start of the next sentence. Let us call the set of sample sequences that we obtain here as `word_seqs`.
 
@@ -91,7 +91,7 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn} -- (7)`
 
    * Remove `lsplit` from `L`, add `lsplit1` and `lsplit2` into `L`
 
-   * Goto step 5 
+   * Go to step 5 
 
    else stop tree growing.
 
