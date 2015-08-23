@@ -69,12 +69,23 @@ Therefore, build_sets(V) = {S1, S2, S3, ... Sn} -- (7)
    The i'th word from each of the sample sequences  where i = 1, 2 ,3 ... , m is represented by a variable Xi. These are the predictor variables mentioned in step 2 of the algorithm. Let the m+1 th word in the sample sequences be represented by another variable called the target variable Target.
  
   
-3. We move away from the original algorithm a little after this point. Using the sets from (7), we replace each word in word_seqs by the index of the set which contains the word. Let us call the output of this process as set_seqs. Because of this change, the Entropy at each leaf node li is now modified from (2) to be
+3. We move away from the original algorithm a little after this point. Using the sets from (7), we replace each word in word_seqs by the index of the set which contains the word. Let us call the output of this process as set_seqs. Because of this change, the Entropy at each leaf node lj is now modified from (2) to be
 
-   ![Modified leaf entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20H_%7Bi%7D%28Y%29%3D%20-%5Csum_%7Bj%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Dj%5Cmid%20l_%7Bi%7D%5C%7D%5Ccdot%20%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Dj%5Cmid%20l_%7Bi%7D%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%288%29)
+   ![Modified leaf entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20H_%7Bl_%7Bj%7D%7D%28Y%29%3D%20-%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%288%29)
 
 4. We store set_seqs in the root of the tree we want to build and the probability of reaching the root is set to 1.
 
-5. Let L be the set of current leaf nodes in the tree which initially contains only the root node. For each node li in L, find the predictor variable Xi and index of a set from (7) which minimizes the average conditional entropy at li, which is modified from (3) as
+5. Let L be the set of current leaf nodes in the tree which initially contains only the root node. For each node lj in L, find the predictor variable Xi (i = 1, 2, 3, ... m) and index k (k = 1, 2, 3, ... n) of a set Sk from (7) which minimizes the average conditional entropy at lj, which is modified from (3) as
 
-   ![Modified Average Conditional Entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B120%7D%20%5Cbar%7BH%7D_%7Bc%7D%28Y%5Cmid%22X_%7Bi%7D%3Dk%3F%22%29%3D%20%5Cnewline%20-%5CPr%5C%7BX_%7Bi%7D%20%3D%20k%5Cmid%20c%5C%7D%5Ccdot%20%5Csum_%7Bj%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Dj%5Cmid%20c%2CX_%7Bi%7D%20%3D%20k%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Dj%5Cmid%20c%2C%20X_%7Bi%7D%20%3D%20k%5C%20%5C%7D%5Cnewline%20-%20%5CPr%5C%7BX_%7Bi%7D%20%5Cneq%20k%5Cmid%20c%5C%7D%5Ccdot%20%5Csum_%7Bj%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%20%3D%20j%5Cmid%20c%2CX_%7Bi%7D%20%5Cneq%20k%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%20%3D%20j%5Cmid%20c%2C%20X_%7Bi%7D%20%5Cneq%20k%5C%20%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%289%29)
+   ![Modified Average Conditional Entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%3F%22%29%3D%20%5Cnewline%20-%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5Cnewline%20-%20%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%289%29)
+
+6. Determine the leaf node lj at which the question asked leads to lowest average conditional entropy.
+    ![Modified argmin](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20l_%7Bk%7D%20%3D%20%5Cunderset%7Bj%7D%7Bargmin%7D%5C%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%3F%22%29)
+
+7. Partition set_seqs at lj into sample sequences where Xi = k and Xi != k
+   if both these partitions contain more than a particular number of sample sequences that we call min_samples, make two child nodes of lj, lj1 and lj2 and store the respective partitions of set_seqs in lj into them, store the question Xi ∈ Sk into lj, remove lj and add lj1 and lj2 into L, goto step 5 else stop tree growing.
+
+<!--6. The reduction at lj because of a question Xi = k ? is given as
+
+    ![Modified Reduction](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20R_%7Bl_%7Bj%7D%7D%28X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%2C%20k%5E%7Bl_%7Bj%7D%7D%29%3D%20H_%7Bl_%7Bj%7D%7D%28Y%29%20-%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%3F%22%5C%20%29%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%2810%29)
+-->  
