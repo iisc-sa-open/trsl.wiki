@@ -13,8 +13,4 @@ The computation of average conditional entropy for a question is in itself a com
 
 >The sets were predefined to represent grammatical classes such as days of the week, months, nouns, verbs, etc. The classes were of differing coarseness and overlapped
 
-But it still seems a hard task for a large vocabulary and also building word groups by hand would require a lot of man hours.
-
-We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words which can be used to retrieve Syn sets (Synonym sets) of words. But Wordnet ignores functional categories such as prepositions and also, we thought that this would make this process of getting groups of words language dependent, as Wordnet isn't available for many languages. 
-
-So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec)
+But it still seems a hard task for a large vocabulary and also building word groups by hand would require the skill of a linguist, and ofcourse a lot of person hours.
