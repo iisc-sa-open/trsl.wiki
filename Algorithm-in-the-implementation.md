@@ -1,4 +1,3 @@
-## Current implementation
 1. Set Construction - Given the vocabulary `V` that we obtain from the training text, we group `V` into `n` semantically similar, non-overlapping sets of words. Let us call this function as `build_sets`. 
 Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7) 
 
