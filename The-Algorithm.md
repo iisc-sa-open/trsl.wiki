@@ -46,15 +46,18 @@ So we had a need for constructing word groups in a language agnostic way, comput
 
 ### Implementation
 1. Set Construction - Given the vocabulary `V` that we obtain from the training text, we group `V` into `n` semantically similar, non-overlapping sets of words. Let us call this function as `build_sets`. 
-Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
+Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7) 
 
 2. Let our memory (number of previous words we consider) be `m`. We eliminate all punctuation from the training text except the period, which we considered as a word. We also eliminate any sentences that have less than `m+1` words. Let us call this processed training text as `T`. We obtain sample sequences of words by using a sliding window of length `m+1` on `T`, stopping at sentence boundaries(period) and restarting at the start of the next sentence. Let us call the set of sample sequences that we obtain here as `word_seqs`.
 
    Example:
-
    m = 2
 
-   Training text: w1 w2 w3 w4. w5 w6 w7.
+   **Training text:** 
+
+     w1 w2 w3 w4. w5 w6 w7.
+
+   **Sample sequences:**
 
    Sample Sequence 1 = w1 w2 w3
 
@@ -83,7 +86,7 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
     ![Modified argmin](https://latex.codecogs.com/png.latex?%5Cdpi%7B150%7D%20l_%7Bsplit%7D%20%3D%20%5Cunderset%7Bj%7D%7Bargmin%7D%5C%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5C%20%7C%5C%20%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%5C%20%3D%5C%20k%5E%7Bl_%7Bj%7D%7D%3F%22%29%5C%20%5C%20%5C%20%2810%29)
 
 7. Partition `set_seqs` at `lsplit` into sample sequences where `Xi = k` and `Xi != k`<br>
-   if both these partitions contain more than a particular number of sample sequences that we call `min_samples`, 
+   **if** both these partitions contain more than a particular number of sample sequences that we call `min_samples`, 
 
    * Make two child nodes of lsplit, lsplit1 and lsplit2 and store the respective partitions of set_seqs in lsplit into them.
 
@@ -93,7 +96,9 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
 
    * Go to step 5 
 
-   else stop tree growing.
+   **else** 
+
+   &nbsp; &nbsp; &nbsp; stop tree growing.
 
 8. Since we have stored questions of the form `Xi ∈ Sk` in the internal nodes of the tree thus built, we can traverse the tree with the sample sequences in `word_seqs` obtained in step 2 of the implementation and reach different leaf nodes. In doing so, we can measure the relative frequencies of the `Target` word of the sample sequences that reach their respective leaf nodes and consequently obtain a probability distribution on the vocabulary at each leaf node which serves as our prediction.  
 
