@@ -1,8 +1,10 @@
-## Results
+## Results & Observations
+We captured some metrics to see if we can spot a pattern, and also captured the actual output of the algorithm. These are list below
 
-### Set space
+### Set-entropy based algorithm.
+For details on this topic, refer to https://github.com/iisc-sa-open/trsl/wiki/Algorithm-in-the-implementation#word-space-vs-set-space
 
-* #### Avg Entropy v/s Level
+* Mapping Average Entropy <-> Level or Depth of the tree - the tree is constructed by asking questions based on sets ( does a word belong to a set of adjectives ). The [sets are constructed](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec), keeping a cluster size in mind. The intention was to understand if there is a correlation between the number of clusters, the depth of the tree, and the average entropy. 
 
   * 50 clusters, 70 reduction, 8851 vocabulary
 
