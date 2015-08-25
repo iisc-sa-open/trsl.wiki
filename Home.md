@@ -1,10 +1,4 @@
-**trsl**, pronounced `tre-sell`, is an implementation of the paper [Tree based statistical language model](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278): 
-> A Tree-Based Statistical Language Model for Natural Language Speech Recognition (1989) by L R Bahl, P F Brown, P V de Souza, R L Mercer
-
-This implementation is based on Python.
-
-----
-* Introduction
+* [Introduction](#introduction)
 * Walk through the paper
     * Set Construction
 * Implementing the algorithm
@@ -16,10 +10,15 @@ This implementation is based on Python.
 ---
 
 ## Introduction
-### Limitations of trigram model
+**trsl**, pronounced `tre-sell`, is an implementation of the paper [Tree based statistical language model](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278): 
+> A Tree-Based Statistical Language Model for Natural Language Speech Recognition (1989) by L R Bahl, P F Brown, P V de Souza, R L Mercer
+
+This implementation is based on the [Python](http://python.org/) programming language.
+
+Trigram model
 The original paper talks about a couple of flaws in the trigram model for predicting the next word in a speech recognition task. It assumes that the probability distribution of the next word mostly depends on
 the previous two words.
-![Trigram assumption equation.](http://i.imgur.com/LhPjv1V.png)<br>
+![Trigram assumption equation.](https://github.com/iisc-sa-open/trsl/wiki/images/)<br>
 [Source](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278) 
 
 This assumption is flawed. As we can see from the image below. We lose a lot of useful information
