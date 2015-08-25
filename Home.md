@@ -1,6 +1,5 @@
 * [Introduction](#introduction)
 * [Walk through the paper](#walk-through-the-paper)
-    * Set Construction
 * Implementing the algorithm
 * Results
 * Future Work
@@ -58,9 +57,9 @@ The central idea of the algorithm is to ask questions of the form 'Is the previo
     > Equation 4: Lowest entropy questions
     * The reduction at node `c` due to question `k` is listed below. If this reduction is "significant" store question `k`, create two descendant nodes, `c1` and `c2`,  corresponding to the conditions `Xi ∈ Si` and `Xi ∉ Si` and repeat Equations 2 to 4 for each of the new nodes separately. <br>
     ![Equation 5](http://i.imgur.com/0kJGsTg.png)<br>
-    > Equation 5
+> Equation 5
     ![](http://i.imgur.com/NDpEeXu.png)<br>
-    > Equation 6
+> Equation 6
     
 * **Set construction**: The original paper suggests a simple greedy approach to constructing the sets to be used for asking questions in Equation 2 of the algorithm above - `Si` 
     1. Let `S` be empty.
