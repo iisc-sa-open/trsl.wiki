@@ -1,6 +1,6 @@
 * [Introduction](#introduction)
 * [Walk through the paper](#walk-through-the-paper)
-* Implementing the algorithm
+* [Implementing the algorithm](#implementing-the-algorithm)
 * Results
 * Future Work
 * Development process
@@ -14,7 +14,7 @@
 
 This implementation is based on the [Python](http://python.org/) programming language.
 
-### Trigram model
+#### Trigram model
 The original paper talks about a couple of flaws in the trigram model for predicting the next word in a speech recognition task. The trigram model assumes that the probability distribution of the next word mostly depends on the previous two words.
 ![Trigram assumption equation.](https://github.com/iisc-sa-open/trsl/wiki/images/trigram-equation.png)<br>
 > [Trigram equation. Source: Tree based statistical language model paper](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278) 
@@ -39,33 +39,27 @@ A Decision tree where the answers are always binary is shown here. <br>
 ## Walk through the paper
 The central idea of the algorithm is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution on the vocabulary for the next word that is going to be uttered. More formally, questions of the form `Xi ∈ Si`? Where `Xi (i = 1,2,3,4...,m)` called the predictor variables indicate the random discrete variable being questioned and `m` is the size of the memory (number of previous words) with which we decide to build our model and `Si` denotes a set of words. The paper reasons that this model will be at least as good as the trigram model, because the trigram model can be also be represented in the form of a tree with questions like 'Is the previous word `wi`?' or 'Is the second to last word `wj`?' 
 
-* **Average Entropy**: The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes `li` in the decision tree which can be computed as in the equation below. `Hi(Y)` is the entropy of the distribution associated with leaf `li` and `Pr{li}` is the probability of visiting leaf `li`. <br>
+* **Step 1: Average Entropy**: The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes `li` in the decision tree which can be computed as in the equation below. `Hi(Y)` is the entropy of the distribution associated with leaf `li` and `Pr{li}` is the probability of visiting leaf `li`. <br>
 ![Average Entropy](http://i.imgur.com/aAzCXCc.png)<br>
-> Equation 1: Calculate Average Entropy
 
-* **Leaf Entropy**: The entropy at each of the leaf nodes can be computed as below. `V` is the size of the vocabulary, and `Pr { wj | li }` is the probability that word `wj` will be the next word spoken given that the immediate word history leads to leaf `li`. <br>
+* **Step 2: Leaf Entropy**: The entropy at each of the leaf nodes can be computed as below. `V` is the size of the vocabulary, and `Pr { wj | li }` is the probability that word `wj` will be the next word spoken given that the immediate word history leads to leaf `li`. <br>
 ![Leaf entropy](https://github.com/iisc-sa-open/trsl/wiki/images/leaf-entropy-eqn-2.png) 
-> Equation 2: Calculate leaf entropy
 
-* **Tree construction**: The tree construction algorithm, as in the paper, is as follows:
+* **Step 3: Tree construction**: The tree construction algorithm, as in the paper, is as follows:
     * Let `c` be the current node of the tree. Initially, `c` is the root.
     * For each predictor variable `Xi , ( i = 1, 2, ... m )`, find the set `Si` which minimizes the average conditional entropy at node `c` <br>
-      ![Average conditional entropy](http://i.imgur.com/T64fH9Z.png)<br>
-      > Equation 3: Average conditional entropy
-    * Determine which of the `m` questions derived in Equation 3 leads to the lowest entropy. Let this be question `k`<br>
-    ![Equation 4](http://i.imgur.com/qqZV0cM.png)<br>
-    > Equation 4: Lowest entropy questions
-    * The reduction at node `c` due to question `k` is listed below. If this reduction is "significant" store question `k`, create two descendant nodes, `c1` and `c2`,  corresponding to the conditions `Xi ∈ Si` and `Xi ∉ Si` and repeat Equations 2 to 4 for each of the new nodes separately. <br>
-    ![Equation 5](http://i.imgur.com/0kJGsTg.png)<br>
-> Equation 5
-    ![](http://i.imgur.com/NDpEeXu.png)<br>
-> Equation 6
+      ![Average conditional entropy](http://i.imgur.com/T64fH9Z.png)
+    * __Step 4__: Determine which of the `m` questions derived in Equation 3 leads to the lowest entropy. Let this be question `k`<br>
+    ![Step 4](http://i.imgur.com/qqZV0cM.png)
+    * __Step 5 & 6__: The reduction at node `c` due to question `k` is listed below. If this reduction is "significant" store question `k`, create two descendant nodes, `c1` and `c2`,  corresponding to the conditions `Xi ∈ Si` and `Xi ∉ Si` and repeat _Step 2 to 4_ for each of the new nodes separately. <br>
+    ![Step 5](http://i.imgur.com/0kJGsTg.png)<br>
+    ![Step 6](http://i.imgur.com/NDpEeXu.png)
     
 * **Set construction**: The original paper suggests a simple greedy approach to constructing the sets to be used for asking questions in Equation 2 of the algorithm above - `Si` 
     1. Let `S` be empty.
     2. Insert into `S` the `x ∈ X` which leads to the greatest reduction in the average conditional entropy. If no `x∈ X` leads to a reduction, make no insertion.
     3. Delete from `S` any member `x`, if doing so leads to a reduction in the average conditional entropy.
-    4. If any insertions or deletions were made to `S` , return to Step 2.
+    4. If any insertions or deletions were made to `S` , return to _Step ii_.
 
 ### Set construction implications
 The computation of average conditional entropy for a question is in itself a computationally intensive task. Therefore, computing this every time a new word is inserted doesn't seem feasible for large vocabularies. Later, the paper suggests inserting and deleting hand made groups of words instead of words in the set construction algorithm.
@@ -76,8 +70,74 @@ But constructing sets this way still seemed like a computationally hard task for
 
 We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words which can be used to retrieve Syn sets (Synonym sets) of words. But Wordnet ignores functional categories such as prepositions and also, we thought that this would make this process of getting groups of words language dependent, as Wordnet isn't available for many languages. 
 
-So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://code.google.com/p/word2vec/) which gives us word vectors with interesting properties which we experimented with. We finally arrived at a process to find disjoint(non overlapping) groups of semantically similar words from a given vocabulary. Our experiments and the process we decided to use can be found [here](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec).
+So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://code.google.com/p/word2vec/) which gives us word vectors with interesting properties which we experimented with. We finally arrived at a process to find disjoint (non-overlapping) groups of semantically similar words from a given vocabulary. Our experiments and the process we decided to use listed in the following section.
 
+----
+
+## Implementing the algorithm
+1. Set Construction - Given the vocabulary `V` that we obtain from the training text, we group `V` into `n` semantically similar, non-overlapping sets of words. Let us call this function as `build_sets`. 
+Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7) 
+
+2. Let our memory (number of previous words we consider) be `m`. We eliminate all punctuation from the training text except the period, which we considered as a word. We also eliminate any sentences that have less than `m+1` words. Let us call this processed training text as `T`. We obtain sample sequences of words by using a sliding window of length `m+1` on `T`, stopping at sentence boundaries(period) and restarting at the start of the next sentence. Let us call the set of sample sequences that we obtain here as `word_seqs`.
+    * Let's consider a value for m: `m = 2`
+    * Training text: `w1 w2 w3 w4. w5 w6 w7`
+    * Sample sequences / sentences
+        * Sample Sequence 1 = `w1 w2 w3`
+        * Sample Sequence 2 = `w2 w3 w4`
+        * Sample Sequence 3 = `w3 w4`
+        * Sample Sequence 4 = `w5 w6 w7`
+        * Sample Sequence 5 = `w6 w7`
+    * The `i`th word from each of the sample sequences  where `i = 1, 2 ,3 ... m` is represented by a variable `Xi`. These are the predictor variables mentioned in step 2 of the algorithm original algorithm mentioned in the paper. Let the `m+1`th word in the sample sequences be represented by another variable called `Target`.  
+
+3. We move away from the original algorithm a little after this point. Using the sets from (7), we replace each word in `word_seqs` by the index of the set which contains the word. Let us call the output of this process as `set_seqs`, since the identity of words is replaced by the identity of the set they belong to. Because of this change, the Entropy at each leaf node `lj` is now modified from (2) to be
+   ![Modified leaf entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20H_%7Bl_%7Bj%7D%7D%28Y%29%3D%20-%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%288%29)
+
+4. We store `set_seqs` in the root of the tree we want to build and the probability of reaching the root is set to 1.
+
+5. Let `L` be the set of current leaf nodes in the tree which initially contains only the root node. For each node `lj` in `L`, find the predictor variable `Xi` (i = 1, 2, 3, ... m) and index `k` (k = 1, 2, 3, ... n) of a set `Sk` from (7) which minimizes the average conditional entropy at `lj`, which is modified from (3) as
+   ![Modified Average Conditional Entropy](https://latex.codecogs.com/gif.latex?%5Cdpi%7B150%7D%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%3F%22%29%3D%20%5Cnewline%20-%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%3Ds%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%3Dk%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5Cnewline%20-%20%5CPr%5C%7BX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5Cmid%20l_%7Bj%7D%5C%7D%5Ccdot%20%5Csum_%7Bs%3D1%7D%5E%7Bn%7D%5CPr%20%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2CX_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%20%5Cnewline%20%5Ccdot%5Clog_%7B2%7D%5CPr%5C%7BTarget%20%3D%20s%5Cmid%20l_%7Bj%7D%2C%20X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%5Cneq%20k%5E%7Bl_%7Bj%7D%7D%5C%20%5C%7D%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%289%29)
+
+6. Determine the leaf node `lsplit` at which the question asked leads to lowest average conditional entropy.
+    ![Modified argmin](https://latex.codecogs.com/png.latex?%5Cdpi%7B150%7D%20l_%7Bsplit%7D%20%3D%20%5Cunderset%7Bj%7D%7Bargmin%7D%5C%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5C%20%7C%5C%20%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%5C%20%3D%5C%20k%5E%7Bl_%7Bj%7D%7D%3F%22%29%5C%20%5C%20%5C%20%2810%29)
+
+7. Partition `set_seqs` at `lsplit` into sample sequences where `Xi = k` and `Xi != k`<br>
+   * **if** both these partitions contain more than a particular number of sample sequences that we call `min_samples`, 
+       * Make two child nodes of lsplit, lsplit1 and lsplit2 and store the respective partitions of set_seqs in lsplit into them.
+       * Store the question `Xi ∈ Sk` into `lsplit`.
+       * Remove `lsplit` from `L`, add `lsplit1` and `lsplit2` into `L`
+       * Go to step 5 
+   * **else** 
+       * stop growing the tree.
+
+8. Since we have stored questions of the form `Xi ∈ Sk` in the internal nodes of the tree thus built, we can traverse the tree with the sample sequences in `word_seqs` obtained in step 2 of the implementation and reach different leaf nodes. In doing so, we can measure the relative frequencies of the `Target` word of the sample sequences that reach their respective leaf nodes and consequently obtain a probability distribution on the vocabulary at each leaf node which serves as our prediction.  
+<!--6. The reduction at lj because of a question Xi = k ? is given as
+
+    ![Modified Reduction](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20R_%7Bl_%7Bj%7D%7D%28X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%2C%20k%5E%7Bl_%7Bj%7D%7D%29%3D%20H_%7Bl_%7Bj%7D%7D%28Y%29%20-%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%3F%22%5C%20%29%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%2810%29)
+--> 
+
+# Additionally
+## Set construction options
+* We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words which can be used to retrieve Syn sets (Synonym sets) of words. But Wordnet ignores functional categories such as prepositions and also, we thought that this would make this process of getting groups of words language dependent, as Wordnet isn't available for many languages. 
+* So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec)
+
+## Stopping Criteria options
+* Reduction from parent [ not utilized now ]
+  If the child node has a reduction greater than a certain reduction threshold, then the node is split, else
+  the node is not split.
+* Reduction from root - If the difference of the entropy of the root and the sum of all probabilistic entropy of all leaf nodes is greater than a certain reduction threshold then the leaf node with the highest reduction is chosen and split.
+* Number of Samples - If the node has greater than a certain number of samples, only then split to child nodes is allowed. Number of samples is the frequency of occurrences of all the words in the ngram table, for a predictor variable `Xi` that satisfies the question (`Xi belongs to Si`) and likewise for the ones that do not satisfy the question (`Xi does not belong to Si`)
+
+## Word space vs Set space
+### Word space
+* Utilization of word space for the algorithm will produce a probability distribution of the probable target word at the leaf node, this causes the predictions and tree walk to start mirroring the corpus, this requires the corpus to be really large to produce any feasible generic predictions, besides higher the predictor variable size utilized, lower the no of target variables which are actually followed by all those predictor variables.
+
+### Set space
+* Utilization of set space for the same algorithm, causes the trsl to predict at the end of traversal, the set which is most probable rather than a specific word. This incorporates a lot of generality for the prediction  however this is a feasible solution if only the sets are homogeneous, and the words in the set can be used interchangeably without violating the grammatical structure of the sentence.
+* Possibly the set space utilization of the algorithm might help us detect grammatical structure of the language if the sets are tagged by their respective parts of speech.
+
+### Set space and Word space
+* Utilization of the set space for the same algorithm causing the trsl to produce a probability distribution of sets over the leaf node, selecting the set and traversing through the corpus again to produce a word probability over this set will probably give us the advantages of both the techniques, incorporating generality for obtaining a homogeneous generic set at the leaf node, and computing the word probability over this set, to obtain the word probability based on any corpus not necessarily the same to obtain word predictions
+* Building the tree over a large generic corpus using set space, and applying word space over the set achieved based on a specific domain can improve the results of predictions for that domain while maintaining some amount of generality.
 
 ----
 
@@ -85,11 +145,9 @@ So we had a need for constructing word groups in a language agnostic way, comput
 
 
 
-* [Tweaks to the algorithm](https://github.com/iisc-sa-open/trsl/wiki/Tweaks-to-the-algorithm)
-    * Set construction OR [What we did to obtain word groups, and why](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec)
-    * The need to make the tree NOT mirror the training corpus
-    * Implement 'Entropy on the set space', versus dealing with the entropy of the word space (as suggested by the paper)
-    * Stopping criterion - at what point do we stop constructing the tree? 
+
+
+
 * [Results](https://github.com/iisc-sa-open/trsl/wiki/Results/)
 * Future work
    * Build Word2Vec training datasets and pre-computed models for Indian languages
