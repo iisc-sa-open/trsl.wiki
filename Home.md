@@ -33,7 +33,7 @@ For the reasons stated above, the paper suggests a language model that is based 
 
 A Decision tree where the answers are always binary is shown here. <br>
 ![Binary decision tree](http://i.imgur.com/7PXPpMQ.png)<br>
-> [Binary Decision Tree. Source: Tree based statistical language model paper](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278) 
+> <small>[Binary Decision Tree. Source: Tree based statistical language model paper](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278)</small> 
 
 ---
 
