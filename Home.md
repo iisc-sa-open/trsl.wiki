@@ -40,7 +40,7 @@ A Decision tree where the answers are always binary is shown here. <br>
 The central idea of the algorithm is to ask questions of the form 'Is the previous word a verb?' or 'Is the 5th previous word a noun?' at the internal nodes of the tree and arrive at a probability distribution on the vocabulary for the next word that is going to be uttered. More formally, questions of the form `Xi ∈ Si`? Where `Xi (i = 1,2,3,4...,m)` called the predictor variables indicate the random discrete variable being questioned and `m` is the size of the memory (number of previous words) with which we decide to build our model and `Si` denotes a set of words. The paper reasons that this model will be at least as good as the trigram model, because the trigram model can be also be represented in the form of a tree with questions like 'Is the previous word `wi`?' or 'Is the second to last word `wj`?' 
 
 * **Step 1: Average Entropy**: The Algorithm seeks to minimize the probabilistic average entropy across all the leaf nodes `li` in the decision tree which can be computed as in the equation below. `Hi(Y)` is the entropy of the distribution associated with leaf `li` and `Pr{li}` is the probability of visiting leaf `li`. <br>
-![Average Entropy](http://i.imgur.com/aAzCXCc.png)<br>
+![Average Entropy](https://github.com/iisc-sa-open/trsl/wiki/images/step-1-avg-entropy.png)<br>
 
 * **Step 2: Leaf Entropy**: The entropy at each of the leaf nodes can be computed as below. `V` is the size of the vocabulary, and `Pr { wj | li }` is the probability that word `wj` will be the next word spoken given that the immediate word history leads to leaf `li`. <br>
 ![Leaf entropy](https://github.com/iisc-sa-open/trsl/wiki/images/leaf-entropy-eqn-2.png) 
@@ -48,12 +48,12 @@ The central idea of the algorithm is to ask questions of the form 'Is the previo
 * **Step 3: Tree construction**: The tree construction algorithm, as in the paper, is as follows:
     * Let `c` be the current node of the tree. Initially, `c` is the root.
     * For each predictor variable `Xi , ( i = 1, 2, ... m )`, find the set `Si` which minimizes the average conditional entropy at node `c` <br>
-      ![Average conditional entropy](http://i.imgur.com/T64fH9Z.png)
+      ![Average conditional entropy](https://github.com/iisc-sa-open/trsl/wiki/images/step-3.png)
     * __Step 4__: Determine which of the `m` questions derived in Equation 3 leads to the lowest entropy. Let this be question `k`<br>
-    ![Step 4](http://i.imgur.com/qqZV0cM.png)
+    ![Step 4](https://github.com/iisc-sa-open/trsl/wiki/images/step-4.png)
     * __Step 5 & 6__: The reduction at node `c` due to question `k` is listed below. If this reduction is "significant" store question `k`, create two descendant nodes, `c1` and `c2`,  corresponding to the conditions `Xi ∈ Si` and `Xi ∉ Si` and repeat _Step 2 to 4_ for each of the new nodes separately. <br>
-    ![Step 5](http://i.imgur.com/0kJGsTg.png)<br>
-    ![Step 6](http://i.imgur.com/NDpEeXu.png)
+    ![Step 5](https://github.com/iisc-sa-open/trsl/wiki/images/step-5.png)<br>
+    ![Step 6](https://github.com/iisc-sa-open/trsl/wiki/images/step-6.png)
     
 * **Set construction**: The original paper suggests a simple greedy approach to constructing the sets to be used for asking questions in Equation 2 of the algorithm above - `Si` 
     1. Let `S` be empty.
@@ -115,35 +115,31 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
     ![Modified Reduction](https://latex.codecogs.com/gif.latex?%5Cdpi%7B200%7D%20R_%7Bl_%7Bj%7D%7D%28X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%2C%20k%5E%7Bl_%7Bj%7D%7D%29%3D%20H_%7Bl_%7Bj%7D%7D%28Y%29%20-%20%5Cbar%7BH%7D_%7Bl_%7Bj%7D%7D%28Y%5Cmid%22X_%7Bi%7D%5E%7Bl_%7Bj%7D%7D%20%3D%20k%5E%7Bl_%7Bj%7D%7D%3F%22%5C%20%29%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%2810%29)
 --> 
 
-# Additionally
-## Set construction options
+### Additionally
+##### Set construction options
 * We considered [Word Net](https://wordnet.princeton.edu/) a curated web of words which can be used to retrieve Syn sets (Synonym sets) of words. But Wordnet ignores functional categories such as prepositions and also, we thought that this would make this process of getting groups of words language dependent, as Wordnet isn't available for many languages. 
 * So we had a need for constructing word groups in a language agnostic way, computationally. We found a solution in [Word2Vec](https://github.com/iisc-sa-open/trsl/wiki/Word2Vec)
 
-## Stopping Criteria options
+##### Stopping Criteria options
 * Reduction from parent [ not utilized now ]
   If the child node has a reduction greater than a certain reduction threshold, then the node is split, else
   the node is not split.
 * Reduction from root - If the difference of the entropy of the root and the sum of all probabilistic entropy of all leaf nodes is greater than a certain reduction threshold then the leaf node with the highest reduction is chosen and split.
 * Number of Samples - If the node has greater than a certain number of samples, only then split to child nodes is allowed. Number of samples is the frequency of occurrences of all the words in the ngram table, for a predictor variable `Xi` that satisfies the question (`Xi belongs to Si`) and likewise for the ones that do not satisfy the question (`Xi does not belong to Si`)
 
-## Word space vs Set space
-### Word space
+### Word space vs Set space
+##### Word space
 * Utilization of word space for the algorithm will produce a probability distribution of the probable target word at the leaf node, this causes the predictions and tree walk to start mirroring the corpus, this requires the corpus to be really large to produce any feasible generic predictions, besides higher the predictor variable size utilized, lower the no of target variables which are actually followed by all those predictor variables.
 
-### Set space
+##### Set space
 * Utilization of set space for the same algorithm, causes the trsl to predict at the end of traversal, the set which is most probable rather than a specific word. This incorporates a lot of generality for the prediction  however this is a feasible solution if only the sets are homogeneous, and the words in the set can be used interchangeably without violating the grammatical structure of the sentence.
 * Possibly the set space utilization of the algorithm might help us detect grammatical structure of the language if the sets are tagged by their respective parts of speech.
 
-### Set space and Word space
+##### Set space and Word space
 * Utilization of the set space for the same algorithm causing the trsl to produce a probability distribution of sets over the leaf node, selecting the set and traversing through the corpus again to produce a word probability over this set will probably give us the advantages of both the techniques, incorporating generality for obtaining a homogeneous generic set at the leaf node, and computing the word probability over this set, to obtain the word probability based on any corpus not necessarily the same to obtain word predictions
 * Building the tree over a large generic corpus using set space, and applying word space over the set achieved based on a specific domain can improve the results of predictions for that domain while maintaining some amount of generality.
 
 ----
-
-
-
-
 
 
 
@@ -160,4 +156,29 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
   * Code - is contained in this [repository](https://github.com/iisc-sa-open/trsl)
   * Wiki - to capture work in progress, and usable documentation
   * Discussions on [Gitter](https://gitter.im/iisc-sa-open) - this helped with communication, and working remotely.
-* [Libraries, links and references](https://github.com/iisc-sa-open/trsl/wiki/Libraries,-Links,-and-References)
+  
+  
+  
+## References
+#### Libraries
+* [Word2Vec](http://code.google.com/p/word2vec/) - useful for set building, because of its relatedness properties
+* [WordNet from NLTK](http://www.nltk.org/howto/wordnet.html) - considered for its synsets (synonyms, and semantic similarity properties), but later dropped because we found Word2Vec to be more effective; Word2Vec is language agnostic.
+* ~~[NetworkX](https://networkx.github.io/)~~ - Used to construct spanning tree of words.
+* [KMeans from SKLearn](http://scikit-learn.org/stable/modules/clustering.html) - Used for clustering word vectors.
+
+#### Links
++ [numpy histogram](http://docs.scipy.org/doc/numpy/reference/generated/numpy.histogram.html) to calculate the probability distribution of words in the target column
++ [Scikit learn's feature extraction](http://scikit-learn.org/stable/modules/feature_extraction.html) could be useful in counting the number of occurences of words and also tokenizing the vocabulary into numbers.
++ [Numpy select](http://docs.scipy.org/doc/numpy/reference/generated/numpy.select.html) and [Numpy where](http://docs.scipy.org/doc/numpy/reference/generated/numpy.where.html) for querying arrays.
++ [Requests Docs](http://docs.python-requests.org/en/latest/) A great example of nice and clear documentation.
++ [Time it](https://docs.python.org/2/library/timeit.html) Useful Python module to measure execution time of code 
++ [A very interesting application of Word2Vec](http://multithreaded.stitchfix.com/blog/2015/03/11/word-is-worth-a-thousand-vectors/)
++ [Hellinger Distance](https://en.wikipedia.org/wiki/Hellinger_distance) used to quantify similarity between probability distributions. Might come in handy.
+
+#### References
++ [A Tree-Based Statistical Language Model for Natural Language Speech Recognition (1989) by L R Bahl, P F Brown, P V de Souza, R L Mercer](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=32278) 
++ [Efficient Estimation of Word Representations in
+Vector Space](http://arxiv.org/pdf/1301.3781.pdf)
++ [Distributed Representations of Words and Phrases
+and their Compositionality](http://papers.nips.cc/paper/5021-distributed-representations-of-words-and-phrases-and-their-compositionality.pdf)
++ [Word2Vec Parameter Learning Explained - Xin Rong](http://www-personal.umich.edu/~ronxin/pdf/w2vexp.pdf) - An explanation of continuous bag of words and skip-gram models used in Word2Vec
