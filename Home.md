@@ -117,13 +117,15 @@ Therefore, `build_sets(V) = {S1, S2, S3, ... Sn}` -- (7)
 
 #### Set construction based on Word2Vec
 * __Why Word2Vec?__<br>
-  * Helps achieve semantic relatedness, which is a metric defined over a set of documents or terms, where the idea of distance between them is based on the likeness of their meaning or semantic content as opposed to similarity which can be estimated regarding their syntactical representation, i.e [ cut & knife, words that occur in the same context ]
-  * It is language agnostic, but requires a large corpus to be trained on to achieve good results
+* Helps achieve semantic relatedness, which is a metric defined over a set of documents or terms, where the idea of distance between them is based on the likeness of their meaning or semantic content as opposed to similarity which can be estimated regarding their syntactical representation, i.e [ cut & knife, words that occur in the same context ]
+* It is language agnostic, but requires a large corpus to be trained on to achieve good results
+
 * __Skip gram__: Skip gram is a neural network model, which takes one word and gives the context around this word. It works using back propagation, and as a side effect produces word vectors which we can cluster to obtain semantically similar groups of words.<br>
-![Skip gram](https://github.com/iisc-sa-open/trsl/wiki/images/skip-gram_NNLM_architecture.150216.jpg)<br>
-> [Source: Gabor Melli's Research Knowledge Base](http://www.gabormelli.com/RKB/File:skip-gram_NNLM_architecture.150216.jpg)<br>
+![Skip gram](https://github.com/iisc-sa-open/trsl/wiki/images/skip-gram_NNLM_architecture.150216.jpg) <br>
+> [Source: Gabor Melli's Research Knowledge Base](http://www.gabormelli.com/RKB/File:skip-gram_NNLM_architecture.150216.jpg)
+
 * __Word Vector properties__
-![Word2Vec King & Queen Analogy](https://github.com/iisc-sa-open/trsl/wiki/images/king-queen.gif)<br>
+![Word2Vec King & Queen Analogy](https://github.com/iisc-sa-open/trsl/wiki/images/king-queen.gif) <br>
 > [Source: 'A Word is Worth a Thousand Vectors', by Chris Moody](http://multithreaded.stitchfix.com/blog/2015/03/11/word-is-worth-a-thousand-vectors/)
 
 #### Clustering word vectors
