@@ -12,7 +12,6 @@
     * [Set and Word based entropy](set-and-word-based-entropy)
 * Results
 * Future Work
-* Development process
 * References
 
 ---

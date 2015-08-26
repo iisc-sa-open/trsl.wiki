@@ -1,17 +1,12 @@
-* [Introduction](#introduction)
-* [Walk through the paper](#walk-through-the-paper)
-* [Implementing the algorithm](#implementing-the-algorithm)
-* Results
-* Future Work
-* Development process
-* References
+* [Introduction](Home#introduction)
+* [Walk through the paper](Home#walk-through-the-paper)
+* [Implementing the algorithm](Home#implementing-the-algorithm)
+* [Results](Home#results)
+* [Future Work](Home#future-work)
+* [References](Home#references)
 
 -----
-* Development
-* Possible Applications and Ideas
-* Results
-* Running the code
-* Testing
-* TODO
-* Word2Vec
-
+* [Development process](development-process)
+  * [Running the code](running-the-code)
+  * [Testing process](testing-process)
+* [TODO / Tasks](todo)
