@@ -1,4 +1,4 @@
-# About Trsl
+### About Trsl
 * [Introduction](Home#introduction)
 * [Walk through the paper](Home#walk-through-the-paper)
 * [Implementing the algorithm](Home#implementing-the-algorithm)
@@ -7,7 +7,7 @@
 * [References](Home#references)
 
 -----
-# Process
+### Process
 * [Development process](development-process)
   * [Running the code](running-the-code)
   * [Testing process](testing-process)
