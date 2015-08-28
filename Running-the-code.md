@@ -1,32 +1,11 @@
-## Predict the Next word
-* The user provides a sequence of words (number of words being that of the ngram window size), and 
-* the program predicts the next probable word (a.k.a. target-word)
+
+## Dependencies for Trsl
+* [Python 2.7](https://www.python.org/downloads/release/python-2710/)
+* [Pip](https://pip.pypa.io/en/latest/installing.html)
+* Other packages required by trsl are given in `requirements.txt`
+
 ```
-$ predict.py [-h] [-v] [-s] -m MODEL
-
-Example script for target word prediction based on the input predictor variables of ngram window size
-
-optional arguments:
- -h, --help               show this help message and exit
- -v, --verbose            increase output verbosity
- -s, --silent             silence all logging
- -m MODEL, --model MODEL  pre-computed model file path
-```
-
-## Random Walk
-* The user provides a sequence of words (number of words being that of the ngram window size) and also the amount of text to be generated
-* The program then generates the required amount of text, using the initial sequence of words as a seed.
-```
-$ tree_walk.py [-h] [-v] [-s] -m MODEL
-
-Example script for random tree walk based on the input predictor variables 
-of ngram window size and the number of words to be generated
-
-optional arguments:
- -h, --help               show this help message and exit
- -v, --verbose            increase output verbosity
- -s, --silent             silence all logging
- -m MODEL, --model MODEL  pre-computed model file path
+  $ sudo pip install -r requirements.txt
 ```
 
 ## Generating the Tree model
@@ -59,4 +38,35 @@ optional arguments:
  -c CONFIG, --config CONFIG  config file for the model generation
  -t CORPUS, --text CORPUS    text corpus for model generation
  -g GROUP,  --group GROUP    groups of words, pre-clustered words based on vectors [ sets ]
+```
+
+## Predict the Next word
+* The user provides a sequence of words (number of words being that of the ngram window size), and 
+* the program predicts the next probable word (a.k.a. target-word)
+```
+$ predict.py [-h] [-v] [-s] -m MODEL
+
+Example script for target word prediction based on the input predictor variables of ngram window size
+
+optional arguments:
+ -h, --help               show this help message and exit
+ -v, --verbose            increase output verbosity
+ -s, --silent             silence all logging
+ -m MODEL, --model MODEL  pre-computed model file path
+```
+
+## Random Walk
+* The user provides a sequence of words (number of words being that of the ngram window size) and also the amount of text to be generated
+* The program then generates the required amount of text, using the initial sequence of words as a seed.
+```
+$ tree_walk.py [-h] [-v] [-s] -m MODEL
+
+Example script for random tree walk based on the input predictor variables 
+of ngram window size and the number of words to be generated
+
+optional arguments:
+ -h, --help               show this help message and exit
+ -v, --verbose            increase output verbosity
+ -s, --silent             silence all logging
+ -m MODEL, --model MODEL  pre-computed model file path
 ```
