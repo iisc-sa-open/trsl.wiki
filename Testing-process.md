@@ -1,12 +1,32 @@
-### Running the tests
-```
- $ python2 tests/trsl_tests.py
+## Running the tests
 
- Arguments :
- -v - Verbose logging
- -s - No logging
+> A pre-trained model can be utilised for the same or the model can be generated for a corpus using main.py
+
+### Usage Details
 ```
-The configuration is loaded from the config file
+$ python2 tests/trsl_tests.py --help
+
+usage: trsl_tests.py [-h] -m MODEL
+
+Test script for trsl.py
+
+optional arguments:
+  -h, --help                 show this help message and exit
+  -m MODEL, --model MODEL    Model file path
+
+```
+
+### Example
+```
+$ python2 tests/trsl_tests.py -m ./data.txt-model/model
+```
+
+### Tests verified against the given pre-trained model
+* There is always reduction in a node from the parent
+* Correct probability distribution from the parent node between the children
+* Validate len_data_fragment of every node is less than input sample size threshold
+* Validate every leaf node contains a word probability
+The tree is built using main.py from the corpus.
 
 * __External files used for generating sets__
   * [Vocabulary file](https://drive.google.com/file/d/0B08EScGNCpQpSU1FSzBLekJOLUU/view?usp=sharing)
