@@ -18,7 +18,8 @@ optional arguments:
 
 ### Example
 ```
-$ python2 tests/trsl_tests.py -m ./data.txt-model/model
+  $ cd ..                 # change directory outside the parent directory of trsl
+  $ python -m trsl.tests.trsl_tests --model ./trsl/data/model/last_question/model
 ```
 
 ### Tests verified against the given pre-trained model
