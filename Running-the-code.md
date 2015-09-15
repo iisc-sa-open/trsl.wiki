@@ -1,3 +1,9 @@
+## Trsl
+
+```
+  $ git clone https://github.com/iisc-sa-open/trsl
+  $ cd trsl
+```
 
 ## Dependencies for Trsl
 * [Python 2.7](https://www.python.org/downloads/release/python-2710/)
@@ -23,22 +29,32 @@ Generates a decision tree model, using one of the following options
      no_of_words         =  < number of words to be utilized for word vectorization >
      word2vec_model_path =  < word2vec google binary news vector>
   ```
+  ##### Example
+  ```
+     $ cd ..                 # change directory outside the parent directory of trsl
+     $ python -m trsl.main --config ./trsl/examples/example.config --text ./trsl/data/corpus/last_question
+  ```
 * A Text Corpus and pre-computed sets
 
-```
-$ main.py [-h] [-v] [-s] [-m MODEL] [-c CONFIG] [-t CORPUS] [-g GROUP]
+  ```
+    $ main.py [-h] [-v] [-s] [-m MODEL] [-c CONFIG] [-t CORPUS] [-g GROUP]
 
-Script used to generate models
+    Script used to generate models
 
-optional arguments:
- -h,        --help           show this help message and exit
- -v,        --verbose        increase output verbosity
- -s,        --silent         silence all logging
- -m MODEL,  --model MODEL    pre-computed model file path
- -c CONFIG, --config CONFIG  config file for the model generation
- -t CORPUS, --text CORPUS    text corpus for model generation
- -g GROUP,  --group GROUP    groups of words, pre-clustered words based on vectors [ sets ]
-```
+    optional arguments:
+    -h,        --help           show this help message and exit
+    -v,        --verbose        increase output verbosity
+    -s,        --silent         silence all logging
+    -m MODEL,  --model MODEL    pre-computed model file path
+    -c CONFIG, --config CONFIG  config file for the model generation
+    -t CORPUS, --text CORPUS    text corpus for model generation
+    -g GROUP,  --group GROUP    groups of words, pre-clustered words based on vectors [ sets ]
+  ```
+  ##### Example
+  ```
+     $ cd ..                 # change directory outside the parent directory of trsl
+     $ python -m trsl.main --group ./trsl/data/word-sets/Inaugural-speeches/Inaugural-speeches-Kmeans-8851words-50clusters.json --text ./trsl/data/corpus/last_question
+  ```
 
 ## Predict the Next word
 * The user provides a sequence of words (number of words being that of the ngram window size), and 
@@ -53,6 +69,11 @@ optional arguments:
  -v, --verbose            increase output verbosity
  -s, --silent             silence all logging
  -m MODEL, --model MODEL  pre-computed model file path
+```
+##### Example
+```
+  $ cd ..                 # change directory outside the parent directory of trsl
+  $ python -m trsl.examples.predict --model ./trsl/data/model/last_question/model
 ```
 
 ## Random Walk
@@ -69,4 +90,10 @@ optional arguments:
  -v, --verbose            increase output verbosity
  -s, --silent             silence all logging
  -m MODEL, --model MODEL  pre-computed model file path
+```
+
+##### Example
+```
+  $ cd ..                 # change directory outside the parent directory of trsl
+  $ python -m trsl.examples.predict --model ./trsl/data/model/last_question/model
 ```
