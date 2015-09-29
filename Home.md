@@ -185,17 +185,16 @@ We measured, and tuned the following:
 * Input parameters – number sentences in the corpus, ngram, number of sets, size of vocabulary
 * Measurements – number of leaf nodes in the tree, entropy at root node, Depth at which there is a 30%, and 60% reduction in entropy from the root node
 
-To make sense of the data, we used an [data exploration visualization](https://cdn.rawgit.com/iisc-sa-open/trsl/master/visualization/index.html) called '[Parallel Coordinates]'(http://bl.ocks.org/jasondavies/1341281). 
+To make sense of the data, we used an [data exploration visualization](https://cdn.rawgit.com/iisc-sa-open/trsl/master/visualization/index.html) called ['Parallel Coordinates'](http://bl.ocks.org/jasondavies/1341281). 
 
 
 ### Random Tree Walk
 Corpus: Collection of all the inaugural speeches given by the US President since the 1700's
 
-```
-2015-08-03 05:49:14,255 INFO Depth Reached: 87
+> 2015-08-03 05:49:14,255 INFO Depth Reached: 87
 u'humanity never brought this upon as constitution found them the the direction and discipline of the church if state authorities acknowledged by which several religious societies which aborginal inhabitants of these countries i may regarded with the commiseration their history inspires endowed with the faculties and the rights of men breathing an ardent love of'
 
-2015-08-03 05:52:10,558 INFO Depth Reached: 33
+> 2015-08-03 05:52:10,558 INFO Depth Reached: 33
 u'one day we shall not try to placate an aggressor by the false and wicked bargain of trading honor the security of americans have just free men remember that from the final choice a soldier's pack is neither heavy a burden as a prisoner's chains 3 knowing and not a united states be is strong'
 ```
 
@@ -205,11 +204,15 @@ Corpus: Collection of all the inaugural speeches given by the US President since
 ```
 Enter predictor words to predict the next:
 but you must look within
-Ten most likely words:[(u'the', 0.15789473), (u'them', 0.0526315), (u'men', 0.0526315), (u'accession', 0.0526315), (u'accession', 0.0526315), (u'it', 0.0526315), (u'normalcy', 0.0526315), (u'soverenignty', 0.0526315), (u'aspect', 0.0526315), (u'beseems', 0.0526315), (u'one', 0.0526315)]
+Ten most likely words:[(u'the', 0.15789473), (u'them', 0.0526315), (u'men', 0.0526315), 
+(u'accession', 0.0526315), (u'accession', 0.0526315), (u'it', 0.0526315), (u'normalcy', 0.0526315), 
+(u'soverenignty', 0.0526315), (u'aspect', 0.0526315), (u'beseems', 0.0526315), (u'one', 0.0526315)]
 
 Enter predictor words to predict the next:
 our enemies have always made
-Ten most likely words:[(u'.', 0.2058823), (u'the', 0.0882352), (u'to', 0.0735294), (u'is', 0.0441176), (u'of', 0.0441176), (u'as', 0.0294117), (u'are', 0.0294117), (u'have', 0.0294117), (u'we', 0.0294117), (u'u that', 0.0294117)]
+Ten most likely words:[(u'.', 0.2058823), (u'the', 0.0882352), (u'to', 0.0735294), (u'is', 0.0441176), 
+(u'of', 0.0441176), (u'as', 0.0294117), (u'are', 0.0294117), (u'have', 0.0294117), (u'we', 0.0294117), 
+(u'u that', 0.0294117)]
 
 ```
 
