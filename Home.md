@@ -184,8 +184,10 @@ The images below are a few interesting parts of the minimum spanning tree formed
 We measured, and tuned the following:
 * Input parameters – number sentences in the corpus, ngram, number of sets, size of vocabulary
 * Measurements – number of leaf nodes in the tree, entropy at root node, Depth at which there is a 30%, and 60% reduction in entropy from the root node
+
 ![Explore Trsl Data](https://github.com/iisc-sa-open/trsl/wiki/images/trsl_pc.png)
-To make sense of the data, we used an [data exploration visualization](https://cdn.rawgit.com/iisc-sa-open/trsl/master/visualization/index.html) called ['Parallel Coordinates'](http://bl.ocks.org/jasondavies/1341281). 
+To make sense of the data, we used a data exploration tool called ['Parallel Coordinates'](http://bl.ocks.org/jasondavies/1341281). 
+[Explore the data here](https://cdn.rawgit.com/iisc-sa-open/trsl/master/visualization/index.html)
 
 
 ### Random Tree Walk
