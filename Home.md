@@ -187,7 +187,7 @@ We measured, and tuned the following:
 
 ![Explore Trsl Data](https://github.com/iisc-sa-open/trsl/wiki/images/trsl_pc.png)
 To make sense of the data, we used a data exploration tool called ['Parallel Coordinates'](http://bl.ocks.org/jasondavies/1341281). 
-[Explore the data here](https://cdn.rawgit.com/iisc-sa-open/trsl/master/visualization/index.html)
+[Explore the data here](https://cdn.rawgit.com/iisc-sa-open/trsl/R0.99/visualization/index.html)
 
 
 ### Random Tree Walk
